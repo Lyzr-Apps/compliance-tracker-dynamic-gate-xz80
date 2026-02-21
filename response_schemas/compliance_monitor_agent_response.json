@@ -1,0 +1,44 @@
+{
+  "agent_name": "Compliance Monitor Agent",
+  "agent_id": "6999eb97d3d55ea1a1fd6ff1",
+  "description": "Processes logged procedural errors, determines severity and repeat status based on user-provided context, composes tailored accountability reminders for the team member and escalation notices for supervisors, and sends notifications via Slack and Gmail.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "error_id": "string",
+    "team_member": "string",
+    "category": "string",
+    "severity": "string",
+    "description": "string",
+    "date": "string",
+    "is_repeat": "boolean",
+    "escalation_required": "boolean",
+    "escalation_reason": "string",
+    "notification_status": {
+      "slack_sent": "boolean",
+      "email_sent": "boolean"
+    },
+    "accountability_message": "string",
+    "corrective_action": "string",
+    "acknowledgment_deadline": "string"
+  },
+  "example_response": {
+    "error_id": "Unique identifier for this error log",
+    "team_member": "Name of the team member who made the error",
+    "category": "Error category",
+    "severity": "Severity level: LOW, MEDIUM, HIGH, or CRITICAL",
+    "description": "Description of the procedural error",
+    "date": "Date of the error",
+    "is_repeat": false,
+    "escalation_required": false,
+    "escalation_reason": "Reason for escalation if applicable",
+    "notification_status": {
+      "slack_sent": false,
+      "email_sent": false
+    },
+    "accountability_message": "The accountability reminder message sent to the team member",
+    "corrective_action": "Required corrective action",
+    "acknowledgment_deadline": "Deadline for team member to acknowledge"
+  }
+}

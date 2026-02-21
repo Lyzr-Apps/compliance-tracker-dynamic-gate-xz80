@@ -1,0 +1,116 @@
+{
+  "agent_name": "Performance Report Agent",
+  "agent_id": "6999eb7bd8b0b100ee81f6c3",
+  "description": "Analyzes a batch of error records submitted by the supervisor for the week, identifies recurring issue patterns per individual across five compliance categories, generates a structured weekly performance report with evidence summaries suitable for role transition documentation.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "report_title": "string",
+    "report_period": "string",
+    "generated_date": "string",
+    "executive_summary": "string",
+    "total_errors": "number",
+    "total_team_members_affected": "number",
+    "individual_breakdowns": [
+      {
+        "team_member": "string",
+        "total_errors": "number",
+        "category_breakdown": {
+          "inventory_accuracy": "number",
+          "packing_labeling": "number",
+          "shipping_documentation": "number",
+          "time_based_compliance": "number",
+          "safety_quality": "number"
+        },
+        "repeat_error_count": "number",
+        "severity_distribution": {
+          "low": "number",
+          "medium": "number",
+          "high": "number",
+          "critical": "number"
+        },
+        "trend": "string",
+        "evidence_summary": "string",
+        "recommendation": "string"
+      }
+    ],
+    "category_analysis": [
+      {
+        "category": "string",
+        "total_errors": "number",
+        "most_affected_member": "string",
+        "trend": "string",
+        "key_finding": "string"
+      }
+    ],
+    "recommendations": [
+      "string"
+    ],
+    "role_transition_flags": [
+      {
+        "team_member": "string",
+        "reason": "string",
+        "supporting_evidence": "string"
+      }
+    ]
+  },
+  "example_response": {
+    "report_title": "Title of the report",
+    "report_period": "Period covered by this report",
+    "generated_date": "Date the report was generated",
+    "executive_summary": "High-level summary of compliance performance",
+    "total_errors": 0,
+    "total_team_members_affected": 0,
+    "individual_breakdowns": [
+      {
+        "team_member": "Name of the team member",
+        "total_errors": 0,
+        "category_breakdown": {
+          "inventory_accuracy": 0,
+          "packing_labeling": 0,
+          "shipping_documentation": 0,
+          "time_based_compliance": 0,
+          "safety_quality": 0
+        },
+        "repeat_error_count": 0,
+        "severity_distribution": {
+          "low": 0,
+          "medium": 0,
+          "high": 0,
+          "critical": 0
+        },
+        "trend": "Performance trend",
+        "evidence_summary": "Summary of evidence for review",
+        "recommendation": "Recommended action"
+      }
+    ],
+    "category_analysis": [
+      {
+        "category": "sample string",
+        "total_errors": 0,
+        "most_affected_member": "sample string",
+        "trend": "sample string",
+        "key_finding": "sample string"
+      }
+    ],
+    "recommendations": [
+      "sample string"
+    ],
+    "role_transition_flags": [
+      {
+        "team_member": "sample string",
+        "reason": "sample string",
+        "supporting_evidence": "sample string"
+      }
+    ]
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}

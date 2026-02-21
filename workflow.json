@@ -1,0 +1,78 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Input",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "compliance_monitor",
+        "type": "Agent",
+        "label": "Compliance Monitor Agent",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "performance_report",
+        "type": "Agent",
+        "label": "Performance Report Agent",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "scheduler_node",
+        "type": "Conditional",
+        "label": "Scheduled: Weekly Monday 9:00 AM ET",
+        "nodeCategory": "conditional"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "compliance_monitor" },
+      { "source": "compliance_monitor", "target": "performance_report" },
+      { "source": "performance_report", "target": "scheduler_node" },
+      { "source": "scheduler_node", "target": "output_node" }
+    ]
+  },
+  "agents": [
+    {
+      "node_id": "compliance_monitor",
+      "agent_id": "6999eb97d3d55ea1a1fd6ff1",
+      "name": "Compliance Monitor Agent",
+      "type": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tools": ["GMAIL_SEND_EMAIL", "SLACK_CHAT_POST_MESSAGE", "SLACK_FIND_CHANNELS"],
+      "file_output": false,
+      "image_output": false,
+      "voice": false
+    },
+    {
+      "node_id": "performance_report",
+      "agent_id": "6999eb7bd8b0b100ee81f6c3",
+      "name": "Performance Report Agent",
+      "type": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 1,
+      "tools": [],
+      "file_output": true,
+      "image_output": false,
+      "voice": false,
+      "schedule": {
+        "schedule_id": "6999eb9e399dfadeac37fb70",
+        "cron_expression": "0 9 * * 1",
+        "timezone": "America/New_York",
+        "description": "Weekly on Monday at 9:00 AM ET"
+      }
+    }
+  ]
+}

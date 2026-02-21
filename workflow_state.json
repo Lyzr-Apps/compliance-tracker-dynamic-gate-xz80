@@ -1,0 +1,69 @@
+{
+  "agents": {
+    "compliance_monitor": {
+      "agent_id": "6999eb97d3d55ea1a1fd6ff1",
+      "name": "Compliance Monitor Agent",
+      "description": "Processes logged procedural errors, determines severity and repeat status based on user-provided context, composes tailored accountability reminders for the team member and escalation notices for supervisors, and sends notifications via Slack and Gmail.",
+      "agent_type": "json",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "file_output": false,
+      "image_output_config": null,
+      "voice_config": null,
+      "tool_configs": [
+        {
+          "tool_name": "gmail",
+          "tool_source": "composio",
+          "action_names": ["GMAIL_SEND_EMAIL"],
+          "persist_auth": true
+        },
+        {
+          "tool_name": "slack",
+          "tool_source": "composio",
+          "action_names": ["SLACK_CHAT_POST_MESSAGE", "SLACK_FIND_CHANNELS"],
+          "persist_auth": true
+        }
+      ],
+      "response_schema_file": "response_schemas/compliance_monitor_agent_response.json"
+    },
+    "performance_report": {
+      "agent_id": "6999eb7bd8b0b100ee81f6c3",
+      "name": "Performance Report Agent",
+      "description": "Analyzes a batch of error records submitted by the supervisor for the week, identifies recurring issue patterns per individual across five compliance categories, generates a structured weekly performance report with evidence summaries suitable for role transition documentation.",
+      "agent_type": "json",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 1,
+      "file_output": true,
+      "image_output_config": null,
+      "voice_config": null,
+      "tool_configs": [],
+      "response_schema_file": "response_schemas/performance_report_agent_response.json"
+    }
+  },
+  "schedules": {
+    "performance_report_weekly": {
+      "schedule_id": "6999eb9e399dfadeac37fb70",
+      "agent_id": "6999eb7bd8b0b100ee81f6c3",
+      "agent_name": "Performance Report Agent",
+      "cron_expression": "0 9 * * 1",
+      "timezone": "America/New_York",
+      "description": "Weekly on Monday at 9:00 AM ET",
+      "message": "Generate the weekly shipping operations compliance performance report. Compile all logged errors from the prior week, analyze patterns by individual and category, identify recurring issues, and produce a comprehensive report suitable for management review and role transition documentation.",
+      "is_active": true,
+      "next_run_time": "2026-02-23T09:00:00-05:00",
+      "max_retries": 2,
+      "retry_delay": 300
+    }
+  },
+  "agent_ids": [
+    "6999eb97d3d55ea1a1fd6ff1",
+    "6999eb7bd8b0b100ee81f6c3"
+  ],
+  "schedule_ids": [
+    "6999eb9e399dfadeac37fb70"
+  ]
+}
